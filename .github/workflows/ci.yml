@@ -1,4 +1,4 @@
-name: QA Tower CI
+name: Build, Test & Deploy
 
 on:
   push:
@@ -13,29 +13,31 @@ env:
 
 jobs:
   test:
-    name: GDScript tests
+    name: Run Automated Tests
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4.2.2
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
 
-      - name: Set up Python
-        uses: actions/setup-python@v5.6.0
+      - name: Setup Python
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.12"
 
-      - name: Install GDScript tools
+      - name: Install Dependencies
         run: python -m pip install -r requirements-dev.txt
 
-      - name: Check GDScript formatting
+      - name: gdformat Check
         run: gdformat --check scripts tests
 
-      - name: Lint GDScript
+      - name: GDScript Lint
         run: gdlint scripts tests
 
       - name: Cache Godot
         id: godot-cache
-        uses: actions/cache@v4.2.3
+        uses: actions/cache@v6.1.0
         with:
           path: .tools/godot
           key: ${{ runner.os }}-godot-${{ env.GODOT_VERSION }}
@@ -54,35 +56,37 @@ jobs:
       - name: Add Godot to PATH
         run: echo "$GITHUB_WORKSPACE/.tools/godot/${GODOT_VERSION}/linux" >> "$GITHUB_PATH"
 
-      - name: Type-check GDScript and import resources
+      - name: Import Project
         run: Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --editor --import
 
-      - name: Prepare test results directory
+      - name: Prepare Test Results
         run: mkdir -p results
 
-      - name: Run GUT
+      - name: Run Automated Tests
         run: Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . -s addons/gut/gut_cmdln.gd
 
-      - name: Upload test results
+      - name: Test Report
         if: always()
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: test-results
           path: results/
           if-no-files-found: warn
 
   web-export:
-    name: Export Web build
+    name: Export Web Build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4.2.2
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
 
       - name: Cache Godot
         id: godot-cache
-        uses: actions/cache@v4.2.3
+        uses: actions/cache@v6.1.0
         with:
           path: .tools/godot
           key: ${{ runner.os }}-godot-${{ env.GODOT_VERSION }}
@@ -101,7 +105,7 @@ jobs:
       - name: Add Godot to PATH
         run: echo "$GITHUB_WORKSPACE/.tools/godot/${GODOT_VERSION}/linux" >> "$GITHUB_PATH"
 
-      - name: Install Web export templates
+      - name: Install Web Export Templates
         shell: bash
         run: |
           curl --fail --location --silent --show-error \
@@ -111,16 +115,16 @@ jobs:
           unzip -q "$RUNNER_TEMP/export_templates.tpz" -d "$RUNNER_TEMP/export_templates"
           cp "$RUNNER_TEMP/export_templates/templates/"* "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
 
-      - name: Import project resources
+      - name: Import Project
         run: Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --editor --import
 
-      - name: Export Web preset
+      - name: Export Web Build
         run: |
           mkdir -p build/web
           Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --export-release Web build/web/index.html
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3.0.1
+      - name: Pages Artifact
+        uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: build/web
 
@@ -136,6 +140,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy Pages artifact
+      - name: Deploy Pages
         id: deployment
-        uses: actions/deploy-pages@v4.0.5
+        uses: actions/deploy-pages@v5.0.1
