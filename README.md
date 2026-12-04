@@ -6,9 +6,9 @@
 > Access the QA Tower Game on GitHub Pages: https://diogobett.github.io/qa-tower/
 
 ### Overview:
-* QA Tower is an original 2D vertical platformer built with Godot based on Icy Tower (2001);
+* QA Tower is a 2D vertical platformer built with Godot based on Icy Tower (2001);
 * The controls are simple: A moves left, D moves right, and Space jumps;
-* Keep climbing the tower or die.
+* Keep climbing the tower or die - It gets harder as you go.
 
 ### Requirements
 * Godot 4.7.x;

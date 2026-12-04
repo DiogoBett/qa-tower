@@ -46,10 +46,13 @@ grow_vertical = 2
 
 [node name="GamePanel" type="PanelContainer" parent="Control"]
 layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
 offset_left = 20.0
-offset_top = 18.0
-offset_right = 250.0
-offset_bottom = 166.0
+offset_top = -166.0
+offset_right = 190.0
+offset_bottom = -18.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="PanelContent" type="VBoxContainer" parent="Control/GamePanel"]
@@ -103,26 +106,29 @@ vertical_alignment = 1
 
 [node name="DifficultyRow" type="HBoxContainer" parent="Control/GamePanel/PanelContent"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 4
 
 [node name="DifficultyNameLabel" type="Label" parent="Control/GamePanel/PanelContent/DifficultyRow"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
 
 [node name="ControlsPanel" type="PanelContainer" parent="Control"]
 layout_mode = 1
-anchors_preset = 1
+anchors_preset = 3
 anchor_left = 1.0
 anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
 offset_left = -190.0
-offset_top = 18.0
+offset_top = -166.0
 offset_right = -20.0
-offset_bottom = 166.0
+offset_bottom = -18.0
 grow_horizontal = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="ZoneValue" type="PanelContainer" parent="Control/GamePanel/PanelContent/DifficultyRow"]
-custom_minimum_size = Vector2(94, 30)
+custom_minimum_size = Vector2(72, 28)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
 
@@ -132,7 +138,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 11
 
 [node name="PanelContent" type="VBoxContainer" parent="Control/ControlsPanel"]
 layout_mode = 2
@@ -213,10 +219,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -140.0
-offset_top = -80.0
-offset_right = 140.0
-offset_bottom = 80.0
+offset_left = -160.0
+offset_top = -105.0
+offset_right = 160.0
+offset_bottom = 105.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
@@ -228,11 +234,16 @@ theme_override_constants/separation = 12
 [node name="GameOverLabel" type="Label" parent="Control/GameOverPanel/PanelContent"]
 layout_mode = 2
 horizontal_alignment = 1
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 36
+
+[node name="Spacer" type="Control" parent="Control/GameOverPanel/PanelContent"]
+layout_mode = 2
+size_flags_vertical = 3
 
 [node name="RestartButton" type="Button" parent="Control/GameOverPanel/PanelContent"]
-custom_minimum_size = Vector2(140, 36)
+custom_minimum_size = Vector2(140, 40)
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_styles/normal = SubResource("StyleBoxFlat_keycap")
 theme_override_styles/hover = SubResource("StyleBoxFlat_keycap")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_keycap")
