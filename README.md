@@ -1,5 +1,10 @@
 ## qa-tower
 
+![Repo Dashboard banner](./assets/banner.png)
+
+> [!NOTE]
+> Access the QA Tower Game on GitHub Pages: https://diogobett.github.io/qa-tower/
+
 ### Overview:
 * QA Tower is an original 2D vertical platformer built with Godot and GDScript;
 * Test cases are platforms, bugs are planned enemies, and floors are grouped into Unit, Integration, and End-to-End zones.
