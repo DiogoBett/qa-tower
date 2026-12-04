@@ -13,6 +13,16 @@ func test_score_only_advances() -> void:
 	assert_eq(GameState.score, 5)
 
 
+func test_zone_color_matches_difficulty() -> void:
+	assert_eq(GameState.zone_color(), GameConstants.UNIT_ZONE_COLOR)
+
+	GameState.update_floor(GameConstants.UNIT_ZONE_FLOOR_LIMIT)
+	assert_eq(GameState.zone_color(), GameConstants.INTEGRATION_ZONE_COLOR)
+
+	GameState.update_floor(GameConstants.INTEGRATION_ZONE_FLOOR_LIMIT)
+	assert_eq(GameState.zone_color(), GameConstants.END_TO_END_ZONE_COLOR)
+
+
 func test_combo_resets_on_regular_landing() -> void:
 	GameState.register_landing(2)
 	assert_eq(GameState.combo, 1)

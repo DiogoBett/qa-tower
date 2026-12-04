@@ -2,6 +2,37 @@
 
 [ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_controls"]
+bg_color = Color(0.07, 0.09, 0.14, 0.92)
+border_color = Color(0.29, 0.36, 0.48, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_keycap"]
+bg_color = Color(0.16, 0.2, 0.29, 1)
+border_color = Color(0.65, 0.73, 0.87, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0.02, 0.03, 0.05, 0.8)
+shadow_size = 2
+shadow_offset = Vector2(0, 2)
+
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_hud")
 
@@ -31,6 +62,90 @@ offset_left = 20.0
 offset_top = 82.0
 offset_right = 260.0
 offset_bottom = 108.0
+
+[node name="ControlsPanel" type="PanelContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -190.0
+offset_top = 18.0
+offset_right = -20.0
+offset_bottom = 166.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_controls")
+
+[node name="PanelContent" type="VBoxContainer" parent="Control/ControlsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ControlsTitle" type="Label" parent="Control/ControlsPanel/PanelContent"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 15
+
+[node name="LeftRow" type="HBoxContainer" parent="Control/ControlsPanel/PanelContent"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LeftActionLabel" type="Label" parent="Control/ControlsPanel/PanelContent/LeftRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LeftKey" type="PanelContainer" parent="Control/ControlsPanel/PanelContent/LeftRow"]
+custom_minimum_size = Vector2(42, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="LeftKeyLabel" type="Label" parent="Control/ControlsPanel/PanelContent/LeftRow/LeftKey"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 13
+
+[node name="RightRow" type="HBoxContainer" parent="Control/ControlsPanel/PanelContent"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RightActionLabel" type="Label" parent="Control/ControlsPanel/PanelContent/RightRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RightKey" type="PanelContainer" parent="Control/ControlsPanel/PanelContent/RightRow"]
+custom_minimum_size = Vector2(42, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="RightKeyLabel" type="Label" parent="Control/ControlsPanel/PanelContent/RightRow/RightKey"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 13
+
+[node name="JumpRow" type="HBoxContainer" parent="Control/ControlsPanel/PanelContent"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="JumpActionLabel" type="Label" parent="Control/ControlsPanel/PanelContent/JumpRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="JumpKey" type="PanelContainer" parent="Control/ControlsPanel/PanelContent/JumpRow"]
+custom_minimum_size = Vector2(70, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="JumpKeyLabel" type="Label" parent="Control/ControlsPanel/PanelContent/JumpRow/JumpKey"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 13
 
 [node name="GameOverPanel" type="PanelContainer" parent="Control"]
 visible = false

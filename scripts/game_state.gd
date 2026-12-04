@@ -42,3 +42,11 @@ func zone_name() -> String:
 	if score < GameConstants.INTEGRATION_ZONE_FLOOR_LIMIT:
 		return GameConstants.INTEGRATION_ZONE_NAME
 	return GameConstants.END_TO_END_ZONE_NAME
+
+
+func zone_color() -> Color:
+	if score < GameConstants.UNIT_ZONE_FLOOR_LIMIT:
+		return GameConstants.UNIT_ZONE_COLOR
+	if score < GameConstants.INTEGRATION_ZONE_FLOOR_LIMIT:
+		return GameConstants.INTEGRATION_ZONE_COLOR
+	return GameConstants.END_TO_END_ZONE_COLOR

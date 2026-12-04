@@ -30,7 +30,7 @@ func _process(delta: float) -> void:
 
 	scroll_speed += scroll_acceleration * delta
 	var follow_y: float = player.global_position.y + follow_offset
-	if follow_y < global_position.y:
+	if follow_y < global_position.y and player.velocity.y < 0.0:
 		global_position.y = follow_y
 	else:
 		global_position.y += scroll_speed * delta
@@ -40,8 +40,10 @@ func _process(delta: float) -> void:
 	)
 	GameState.update_floor(floors_reached)
 
-	var visible_bottom: float = (
-		global_position.y + get_viewport_rect().size.y * GameConstants.VIEWPORT_CENTER_RATIO
+	var viewport_half_height: float = (
+		get_viewport_rect().size.y * GameConstants.VIEWPORT_CENTER_RATIO
 	)
-	if player.global_position.y > visible_bottom:
+	var visible_top: float = global_position.y - viewport_half_height
+	var visible_bottom: float = global_position.y + viewport_half_height
+	if player.global_position.y < visible_top or player.global_position.y > visible_bottom:
 		GameState.game_over()
