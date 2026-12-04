@@ -4,8 +4,8 @@ signal changed
 
 enum State { PLAYING, GAME_OVER }
 
-var score: int = 0
-var combo: int = 0
+var score: int = GameConstants.INITIAL_SCORE
+var combo: int = GameConstants.INITIAL_COMBO
 var state: State = State.PLAYING
 
 
@@ -30,15 +30,15 @@ func game_over() -> void:
 
 
 func restart() -> void:
-	score = 0
-	combo = 0
+	score = GameConstants.INITIAL_SCORE
+	combo = GameConstants.INITIAL_COMBO
 	state = State.PLAYING
 	changed.emit()
 
 
 func zone_name() -> String:
-	if score < 20:
-		return "Unit"
-	if score < 50:
-		return "Integration"
-	return "End-to-End"
+	if score < GameConstants.UNIT_ZONE_FLOOR_LIMIT:
+		return GameConstants.UNIT_ZONE_NAME
+	if score < GameConstants.INTEGRATION_ZONE_FLOOR_LIMIT:
+		return GameConstants.INTEGRATION_ZONE_NAME
+	return GameConstants.END_TO_END_ZONE_NAME

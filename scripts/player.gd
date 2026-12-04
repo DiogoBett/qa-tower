@@ -1,26 +1,28 @@
 class_name PlayerController
 extends CharacterBody2D
 
-@export var gravity: float = 1600.0
-@export var base_jump_velocity: float = 620.0
-@export var max_jump_velocity: float = 900.0
-@export var max_horizontal_speed: float = 400.0
-@export var horizontal_acceleration: float = 2200.0
-@export var horizontal_friction: float = 2600.0
-@export var wall_margin: float = 12.0
+@export var gravity: float = GameConstants.PLAYER_GRAVITY
+@export var base_jump_velocity: float = GameConstants.PLAYER_BASE_JUMP_VELOCITY
+@export var max_jump_velocity: float = GameConstants.PLAYER_MAX_JUMP_VELOCITY
+@export var max_horizontal_speed: float = GameConstants.PLAYER_MAX_HORIZONTAL_SPEED
+@export var horizontal_acceleration: float = GameConstants.PLAYER_HORIZONTAL_ACCELERATION
+@export var horizontal_friction: float = GameConstants.PLAYER_HORIZONTAL_FRICTION
+@export var wall_margin: float = GameConstants.PLAYER_WALL_MARGIN
 
 var previous_on_floor: bool = false
-var last_floor_index: int = 0
+var last_floor_index: int = GameConstants.INITIAL_FLOOR_INDEX
 
 
 func _physics_process(delta: float) -> void:
 	if GameState.state == GameState.State.GAME_OVER:
 		return
 
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if Input.is_action_just_pressed(GameConstants.INPUT_ACTION_JUMP) and is_on_floor():
 		start_jump()
 
-	var direction: float = Input.get_axis("move_left", "move_right")
+	var direction: float = Input.get_axis(
+		GameConstants.INPUT_ACTION_MOVE_LEFT, GameConstants.INPUT_ACTION_MOVE_RIGHT
+	)
 	apply_horizontal_input(direction, delta)
 	velocity.y += gravity * delta
 	move_and_slide()
@@ -31,9 +33,7 @@ func _physics_process(delta: float) -> void:
 func apply_horizontal_input(direction: float, delta: float) -> void:
 	if not is_zero_approx(direction):
 		velocity.x = move_toward(
-			velocity.x,
-			direction * max_horizontal_speed,
-			horizontal_acceleration * delta
+			velocity.x, direction * max_horizontal_speed, horizontal_acceleration * delta
 		)
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, horizontal_friction * delta)
@@ -67,8 +67,8 @@ func _track_landing() -> void:
 	if on_floor_now and not previous_on_floor:
 		for collision_index: int in range(get_slide_collision_count()):
 			var collider: Object = get_slide_collision(collision_index).get_collider()
-			if collider.has_meta("floor_index"):
-				var floor_index: int = int(collider.get_meta("floor_index"))
+			if collider.has_meta(GameConstants.FLOOR_INDEX_META_KEY):
+				var floor_index: int = int(collider.get_meta(GameConstants.FLOOR_INDEX_META_KEY))
 				GameState.register_landing(maxi(0, floor_index - last_floor_index - 1))
 				GameState.update_floor(floor_index)
 				last_floor_index = floor_index

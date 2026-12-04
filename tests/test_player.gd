@@ -23,8 +23,12 @@ func test_acceleration_and_friction() -> void:
 func test_jump_apex_increases_with_horizontal_speed() -> void:
 	var low_speed_apex: float = _simulate_apex(0.0)
 	var high_speed_apex: float = _simulate_apex(player.max_horizontal_speed)
-	var expected_low_apex: float = player.base_jump_velocity * player.base_jump_velocity / (2.0 * player.gravity)
-	var expected_high_apex: float = player.max_jump_velocity * player.max_jump_velocity / (2.0 * player.gravity)
+	var expected_low_apex: float = (
+		player.base_jump_velocity * player.base_jump_velocity / (2.0 * player.gravity)
+	)
+	var expected_high_apex: float = (
+		player.max_jump_velocity * player.max_jump_velocity / (2.0 * player.gravity)
+	)
 
 	assert_almost_eq(low_speed_apex, expected_low_apex, 3.0)
 	assert_almost_eq(high_speed_apex, expected_high_apex, 4.0)

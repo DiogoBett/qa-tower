@@ -1,15 +1,15 @@
 extends Camera2D
 
 @export var player_path: NodePath
-@export var initial_scroll_speed: float = 14.0
-@export var scroll_acceleration: float = 0.15
-@export var follow_offset: float = 100.0
-@export var score_floor_height: float = 80.0
+@export var initial_scroll_speed: float = GameConstants.CAMERA_INITIAL_SCROLL_SPEED
+@export var scroll_acceleration: float = GameConstants.CAMERA_SCROLL_ACCELERATION
+@export var follow_offset: float = GameConstants.CAMERA_FOLLOW_OFFSET
+@export var score_floor_height: float = GameConstants.SCORE_FLOOR_HEIGHT
+
+var scroll_speed: float = GameConstants.CAMERA_INITIAL_SCROLL_SPEED
+var starting_player_y: float = 0.0
 
 @onready var player: CharacterBody2D = get_node_or_null(player_path) as CharacterBody2D
-
-var scroll_speed: float = 14.0
-var starting_player_y: float = 0.0
 
 
 func _ready() -> void:
@@ -29,9 +29,13 @@ func _process(delta: float) -> void:
 	else:
 		global_position.y += scroll_speed * delta
 
-	var floors_reached: int = int(floor(maxf(0.0, (starting_player_y - player.global_position.y) / score_floor_height)))
+	var floors_reached: int = int(
+		floor(maxf(0.0, (starting_player_y - player.global_position.y) / score_floor_height))
+	)
 	GameState.update_floor(floors_reached)
 
-	var visible_bottom: float = global_position.y + get_viewport_rect().size.y * 0.5
+	var visible_bottom: float = (
+		global_position.y + get_viewport_rect().size.y * GameConstants.VIEWPORT_CENTER_RATIO
+	)
 	if player.global_position.y > visible_bottom:
 		GameState.game_over()

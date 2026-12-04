@@ -1,7 +1,8 @@
-# Godot editor state
-.godot/
-export.cfg
-
-# Generated Web export and test reports
+# Generic
 /build/
 /results/
+
+# Godot
+.godot/
+export.cfg
+/.tools/godot/

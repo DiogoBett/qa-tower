@@ -11,7 +11,9 @@ func test_fixed_seed_generates_reachable_floors() -> void:
 	assert_eq(positions.size(), 1000)
 	assert_eq(positions, repeated_positions)
 
-	var maximum_reachable_gap: float = generator.minimum_jump_height() * 0.8
+	var maximum_reachable_gap: float = (
+		generator.minimum_jump_height() * GameConstants.MAXIMUM_PLATFORM_GAP_RATIO
+	)
 	for floor_index: int in range(1, positions.size()):
 		var gap: float = positions[floor_index - 1].y - positions[floor_index].y
 		assert_gt(gap, 0.0)

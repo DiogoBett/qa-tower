@@ -1,10 +1,15 @@
 class_name TowerGenerator
 extends Node2D
 
-@export var seed_value: int = 4701
-@export_range(1, 2000, 1) var generate_count: int = 120
-@export var first_platform_position: Vector2 = Vector2(480.0, 480.0)
-@export var platform_scene: PackedScene = preload("res://scenes/platform.tscn")
+@export var seed_value: int = GameConstants.TOWER_SEED
+@export_range(
+	GameConstants.MINIMUM_PLATFORM_COUNT,
+	GameConstants.MAXIMUM_PLATFORM_COUNT,
+	GameConstants.PLATFORM_COUNT_STEP
+)
+var generate_count: int = GameConstants.INITIAL_PLATFORM_COUNT
+@export var first_platform_position: Vector2 = GameConstants.FIRST_PLATFORM_POSITION
+@export var platform_scene: PackedScene = preload(GameConstants.PLATFORM_SCENE_PATH)
 
 var random: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -14,7 +19,11 @@ func _ready() -> void:
 
 
 func minimum_jump_height() -> float:
-	return 620.0 * 620.0 / (2.0 * 1600.0)
+	return (
+		GameConstants.PLAYER_BASE_JUMP_VELOCITY
+		* GameConstants.PLAYER_BASE_JUMP_VELOCITY
+		/ (2.0 * GameConstants.PLAYER_GRAVITY)
+	)
 
 
 func generate_platform_positions(floor_count: int) -> Array[Vector2]:
@@ -24,20 +33,30 @@ func generate_platform_positions(floor_count: int) -> Array[Vector2]:
 
 	random.seed = seed_value
 	var current_position: Vector2 = first_platform_position
-	var maximum_gap: float = minimum_jump_height() * 0.8 * 0.99
-	var minimum_gap: float = maximum_gap * 0.55
+	var maximum_gap: float = (
+		minimum_jump_height()
+		* GameConstants.MAXIMUM_PLATFORM_GAP_RATIO
+		* GameConstants.PLATFORM_GAP_SAFETY_FACTOR
+	)
+	var minimum_gap: float = maximum_gap * GameConstants.MINIMUM_PLATFORM_GAP_RATIO
+	var viewport_width: float = float(
+		ProjectSettings.get_setting("display/window/size/viewport_width")
+	)
 
 	for floor_index: int in range(floor_count):
 		if floor_index > 0:
 			current_position.y -= random.randf_range(minimum_gap, maximum_gap)
-			current_position.x = random.randf_range(80.0, 880.0)
+			current_position.x = random.randf_range(
+				GameConstants.PLATFORM_HORIZONTAL_MARGIN,
+				viewport_width - GameConstants.PLATFORM_HORIZONTAL_MARGIN
+			)
 		positions.append(current_position)
 	return positions
 
 
 func generate_tower(floor_count: int) -> void:
 	if platform_scene == null:
-		push_error("TowerGenerator requires a platform scene.")
+		push_error(GameConstants.MISSING_PLATFORM_SCENE_ERROR)
 		return
 
 	var positions: Array[Vector2] = generate_platform_positions(floor_count)
@@ -45,9 +64,9 @@ func generate_tower(floor_count: int) -> void:
 		var platform_node: Node = platform_scene.instantiate()
 		var platform: Node2D = platform_node as Node2D
 		if platform == null:
-			push_error("The platform scene root must be a Node2D.")
+			push_error(GameConstants.INVALID_PLATFORM_ROOT_ERROR)
 			platform_node.free()
 			continue
 		platform.position = positions[floor_index]
-		platform.set_meta("floor_index", floor_index)
+		platform.set_meta(GameConstants.FLOOR_INDEX_META_KEY, floor_index)
 		add_child(platform)
