@@ -1,11 +1,17 @@
 extends CanvasLayer
 
-@onready var floor_label: Label = $Control/FloorLabel
-@onready var combo_label: Label = $Control/ComboLabel
-@onready var zone_label: Label = $Control/ZoneLabel
-@onready var game_over_panel: PanelContainer = $Control/GameOverPanel
-@onready var game_over_label: Label = $Control/GameOverPanel/PanelContent/GameOverLabel
-@onready var restart_button: Button = $Control/GameOverPanel/PanelContent/RestartButton
+@onready
+var floor_label: Label = $Control/FloorLabel
+@onready
+var combo_label: Label = $Control/ComboLabel
+@onready
+var zone_label: Label = $Control/ZoneLabel
+@onready
+var game_over_panel: PanelContainer = $Control/GameOverPanel
+@onready
+var game_over_label: Label = $Control/GameOverPanel/PanelContent/GameOverLabel
+@onready
+var restart_button: Button = $Control/GameOverPanel/PanelContent/RestartButton
 
 
 func _ready() -> void:

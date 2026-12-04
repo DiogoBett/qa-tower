@@ -1,15 +1,18 @@
 class_name TowerGenerator
 extends Node2D
 
-@export var seed_value: int = GameConstants.TOWER_SEED
+@export
+var seed_value: int = GameConstants.TOWER_SEED
 @export_range(
 	GameConstants.MINIMUM_PLATFORM_COUNT,
 	GameConstants.MAXIMUM_PLATFORM_COUNT,
 	GameConstants.PLATFORM_COUNT_STEP
 )
 var generate_count: int = GameConstants.INITIAL_PLATFORM_COUNT
-@export var first_platform_position: Vector2 = GameConstants.FIRST_PLATFORM_POSITION
-@export var platform_scene: PackedScene = preload(GameConstants.PLATFORM_SCENE_PATH)
+@export
+var first_platform_position: Vector2 = GameConstants.FIRST_PLATFORM_POSITION
+@export
+var platform_scene: PackedScene = preload(GameConstants.PLATFORM_SCENE_PATH)
 
 var random: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -20,9 +23,9 @@ func _ready() -> void:
 
 func minimum_jump_height() -> float:
 	return (
-		GameConstants.PLAYER_BASE_JUMP_VELOCITY
-		* GameConstants.PLAYER_BASE_JUMP_VELOCITY
-		/ (2.0 * GameConstants.PLAYER_GRAVITY)
+		GameConstants.PLAYER_BASE_JUMP_VELOCITY * GameConstants.PLAYER_BASE_JUMP_VELOCITY / (
+			2.0 * GameConstants.PLAYER_GRAVITY
+		)
 	)
 
 
@@ -34,9 +37,7 @@ func generate_platform_positions(floor_count: int) -> Array[Vector2]:
 	random.seed = seed_value
 	var current_position: Vector2 = first_platform_position
 	var maximum_gap: float = (
-		minimum_jump_height()
-		* GameConstants.MAXIMUM_PLATFORM_GAP_RATIO
-		* GameConstants.PLATFORM_GAP_SAFETY_FACTOR
+		minimum_jump_height() * GameConstants.MAXIMUM_PLATFORM_GAP_RATIO * GameConstants.PLATFORM_GAP_SAFETY_FACTOR
 	)
 	var minimum_gap: float = maximum_gap * GameConstants.MINIMUM_PLATFORM_GAP_RATIO
 	var viewport_width: float = float(

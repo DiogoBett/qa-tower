@@ -2,7 +2,7 @@ extends Node
 
 signal changed
 
-enum State { PLAYING, GAME_OVER }
+enum State {PLAYING, GAME_OVER}
 
 var score: int = GameConstants.INITIAL_SCORE
 var combo: int = GameConstants.INITIAL_COMBO

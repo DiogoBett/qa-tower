@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "root": true,
+  "language": {
+    "godotVersion": "4.7"
+  },
+  "format": {
+    "lineWidth": 100,
+    "indentStyle": "tab",
+    "indentWidth": 4,
+    "lineEnding": "lf",
+    "maxBlankLines": 2,
+    "finalNewline": true
+  }
+}

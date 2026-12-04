@@ -1,15 +1,21 @@
 extends Camera2D
 
-@export var player_path: NodePath
-@export var initial_scroll_speed: float = GameConstants.CAMERA_INITIAL_SCROLL_SPEED
-@export var scroll_acceleration: float = GameConstants.CAMERA_SCROLL_ACCELERATION
-@export var follow_offset: float = GameConstants.CAMERA_FOLLOW_OFFSET
-@export var score_floor_height: float = GameConstants.SCORE_FLOOR_HEIGHT
+@export
+var player_path: NodePath
+@export
+var initial_scroll_speed: float = GameConstants.CAMERA_INITIAL_SCROLL_SPEED
+@export
+var scroll_acceleration: float = GameConstants.CAMERA_SCROLL_ACCELERATION
+@export
+var follow_offset: float = GameConstants.CAMERA_FOLLOW_OFFSET
+@export
+var score_floor_height: float = GameConstants.SCORE_FLOOR_HEIGHT
 
 var scroll_speed: float = GameConstants.CAMERA_INITIAL_SCROLL_SPEED
 var starting_player_y: float = 0.0
 
-@onready var player: CharacterBody2D = get_node_or_null(player_path) as CharacterBody2D
+@onready
+var player: CharacterBody2D = get_node_or_null(player_path) as CharacterBody2D
 
 
 func _ready() -> void:

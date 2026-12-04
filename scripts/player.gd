@@ -1,13 +1,20 @@
 class_name PlayerController
 extends CharacterBody2D
 
-@export var gravity: float = GameConstants.PLAYER_GRAVITY
-@export var base_jump_velocity: float = GameConstants.PLAYER_BASE_JUMP_VELOCITY
-@export var max_jump_velocity: float = GameConstants.PLAYER_MAX_JUMP_VELOCITY
-@export var max_horizontal_speed: float = GameConstants.PLAYER_MAX_HORIZONTAL_SPEED
-@export var horizontal_acceleration: float = GameConstants.PLAYER_HORIZONTAL_ACCELERATION
-@export var horizontal_friction: float = GameConstants.PLAYER_HORIZONTAL_FRICTION
-@export var wall_margin: float = GameConstants.PLAYER_WALL_MARGIN
+@export
+var gravity: float = GameConstants.PLAYER_GRAVITY
+@export
+var base_jump_velocity: float = GameConstants.PLAYER_BASE_JUMP_VELOCITY
+@export
+var max_jump_velocity: float = GameConstants.PLAYER_MAX_JUMP_VELOCITY
+@export
+var max_horizontal_speed: float = GameConstants.PLAYER_MAX_HORIZONTAL_SPEED
+@export
+var horizontal_acceleration: float = GameConstants.PLAYER_HORIZONTAL_ACCELERATION
+@export
+var horizontal_friction: float = GameConstants.PLAYER_HORIZONTAL_FRICTION
+@export
+var wall_margin: float = GameConstants.PLAYER_WALL_MARGIN
 
 var previous_on_floor: bool = false
 var last_floor_index: int = GameConstants.INITIAL_FLOOR_INDEX
@@ -21,7 +28,8 @@ func _physics_process(delta: float) -> void:
 		start_jump()
 
 	var direction: float = Input.get_axis(
-		GameConstants.INPUT_ACTION_MOVE_LEFT, GameConstants.INPUT_ACTION_MOVE_RIGHT
+		GameConstants.INPUT_ACTION_MOVE_LEFT,
+		GameConstants.INPUT_ACTION_MOVE_RIGHT
 	)
 	apply_horizontal_input(direction, delta)
 	velocity.y += gravity * delta
@@ -33,7 +41,9 @@ func _physics_process(delta: float) -> void:
 func apply_horizontal_input(direction: float, delta: float) -> void:
 	if not is_zero_approx(direction):
 		velocity.x = move_toward(
-			velocity.x, direction * max_horizontal_speed, horizontal_acceleration * delta
+			velocity.x,
+			direction * max_horizontal_speed,
+			horizontal_acceleration * delta
 		)
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, horizontal_friction * delta)

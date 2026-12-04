@@ -1,0 +1,11 @@
+{
+  "name": "qa-tower",
+  "private": true,
+  "scripts": {
+    "format:gdscript": "gdfmt scripts tests",
+    "check:gdscript-format": "gdfmt --check scripts tests"
+  },
+  "devDependencies": {
+    "@gdfmt/gdfmt": "0.1.0"
+  }
+}

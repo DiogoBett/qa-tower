@@ -21,19 +21,17 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup Python
-        uses: actions/setup-python@v7.1.0
+      - name: Setup Node
+        uses: actions/setup-node@v7.2.0
         with:
-          python-version: "3.12"
+          node-version: "24"
+          cache: npm
 
       - name: Install Dependencies
-        run: python -m pip install -r requirements-dev.txt
+        run: npm ci
 
-      - name: gdformat Check
-        run: gdformat --check scripts tests
-
-      - name: GDScript Lint
-        run: gdlint scripts tests
+      - name: GDScript Format Check
+        run: npm run check:gdscript-format
 
       - name: Cache Godot
         id: godot-cache

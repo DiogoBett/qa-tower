@@ -1,6 +1,7 @@
 # Generic
 /build/
 /results/
+/node_modules/
 
 # Godot
 .godot/
