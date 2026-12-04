@@ -38,6 +38,7 @@ func test_jump_apex_increases_with_horizontal_speed() -> void:
 func test_lands_on_platform() -> void:
 	var floor_body: StaticBody2D = StaticBody2D.new()
 	floor_body.position = Vector2(480.0, 100.0)
+	floor_body.set_meta(GameConstants.FLOOR_INDEX_META_KEY, 4)
 	add_child(floor_body)
 	autofree(floor_body)
 
@@ -56,6 +57,34 @@ func test_lands_on_platform() -> void:
 			break
 
 	assert_true(player.is_on_floor())
+	assert_eq(GameState.score, 4)
+	assert_eq(GameState.combo, 1)
+
+
+func test_bounces_inward_at_both_screen_edges() -> void:
+	player.global_position.x = 0.0
+	player.velocity.x = -100.0
+	player._bounce_at_screen_edges()
+	assert_eq(player.global_position.x, player.wall_margin)
+	assert_eq(player.velocity.x, 100.0)
+
+	var screen_width: float = player.get_viewport_rect().size.x
+	player.global_position.x = screen_width
+	player.velocity.x = 100.0
+	player._bounce_at_screen_edges()
+	assert_eq(player.global_position.x, screen_width - player.wall_margin)
+	assert_eq(player.velocity.x, -100.0)
+
+
+func test_physics_stops_after_game_over() -> void:
+	player.position = Vector2(100.0, 100.0)
+	player.velocity = Vector2(120.0, -300.0)
+	GameState.game_over()
+
+	player._physics_process(1.0 / 60.0)
+
+	assert_eq(player.position, Vector2(100.0, 100.0))
+	assert_eq(player.velocity, Vector2(120.0, -300.0))
 
 
 func _simulate_apex(horizontal_speed: float) -> float:

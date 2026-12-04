@@ -49,5 +49,5 @@
 
 ### FAQ / Troubleshooting
 * Where can I find test results?
-  * Locally, open `results/junit.xml`;
-  * In GitHub Actions, download the `test-results` artifact.
+  * Locally -> open `results/junit.xml`;
+  * GitHub Actions -> Download the `test_report` artifact.

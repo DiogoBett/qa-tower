@@ -63,11 +63,21 @@ jobs:
       - name: Run Automated Tests
         run: Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . -s addons/gut/gut_cmdln.gd
 
+      - name: Generate Dashboard Test Report
+        if: always()
+        shell: bash
+        run: |
+          if [ -f results/junit.xml ]; then
+            Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . -s tools/generate_cucumber_report.gd
+          else
+            echo "::warning::JUnit report was not generated; skipping Cucumber conversion."
+          fi
+
       - name: Test Report
         if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: test-results
+          name: test_report
           path: results/
           if-no-files-found: warn
 
