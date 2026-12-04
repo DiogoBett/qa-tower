@@ -1,0 +1,7 @@
+# Godot editor state
+.godot/
+export.cfg
+
+# Generated Web export and test reports
+/build/
+/results/

@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://scripts/tower_generator.gd" id="2_generator"]
+[ext_resource type="Script" path="res://scripts/camera_rig.gd" id="3_camera"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="4_hud"]
+
+[node name="Main" type="Node2D"]
+
+[node name="TowerGenerator" type="Node2D" parent="."]
+script = ExtResource("2_generator")
+seed_value = 4701
+generate_count = 120
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(480, 420)
+
+[node name="CameraRig" type="Camera2D" parent="."]
+position = Vector2(480, 270)
+script = ExtResource("3_camera")
+player_path = NodePath("../Player")
+
+[node name="HUD" parent="." instance=ExtResource("4_hud")]
