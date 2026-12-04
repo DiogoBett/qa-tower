@@ -30,6 +30,7 @@ const INVALID_PLATFORM_ROOT_ERROR: String = "The platform scene root must be a N
 
 const CAMERA_INITIAL_SCROLL_SPEED: float = 14.0
 const CAMERA_SCROLL_ACCELERATION: float = 0.15
+const CAMERA_SCROLL_SPEED_PER_FLOOR: float = 0.5
 const CAMERA_FOLLOW_OFFSET: float = 100.0
 const SCORE_FLOOR_HEIGHT: float = 80.0
 const VIEWPORT_CENTER_RATIO: float = 0.5
@@ -43,10 +44,16 @@ const UNIT_ZONE_COLOR: Color = Color(0.3, 0.85, 0.52, 1.0)
 const INTEGRATION_ZONE_COLOR: Color = Color(1.0, 0.72, 0.24, 1.0)
 const END_TO_END_ZONE_COLOR: Color = Color(1.0, 0.38, 0.4, 1.0)
 
-const FLOOR_LABEL_FORMAT: String = "Floor: %d"
-const COMBO_LABEL_FORMAT: String = "Combo: x%d"
+const GAME_TITLE_LABEL: String = "Game"
+const GAME_FLOOR_LABEL: String = "Floor"
+const GAME_COMBO_LABEL: String = "Combo"
+const GAME_DIFFICULTY_LABEL: String = "Difficulty"
+const COMBO_VALUE_FORMAT: String = "x%d"
 const GAME_OVER_LABEL: String = "Game Over"
-const RESTART_BUTTON_LABEL: String = "Play Again? Click Here."
+const GAME_OVER_COLOR: Color = Color(1.0, 0.25, 0.3, 1.0)
+const GAME_OVER_BLINK_MIN_ALPHA: float = 0.15
+const GAME_OVER_BLINK_DURATION: float = 0.35
+const RESTART_BUTTON_LABEL: String = "Play Again"
 const CONTROLS_TITLE_LABEL: String = "Controls"
 const CONTROL_LEFT_LABEL: String = "Left"
 const CONTROL_RIGHT_LABEL: String = "Right"

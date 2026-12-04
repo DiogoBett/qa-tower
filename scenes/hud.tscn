@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_controls"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.07, 0.09, 0.14, 0.92)
 border_color = Color(0.29, 0.36, 0.48, 1)
 border_width_left = 1
@@ -44,24 +44,70 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="FloorLabel" type="Label" parent="Control"]
+[node name="GamePanel" type="PanelContainer" parent="Control"]
+layout_mode = 1
 offset_left = 20.0
 offset_top = 18.0
-offset_right = 220.0
-offset_bottom = 46.0
-theme_override_font_sizes/font_size = 22
+offset_right = 250.0
+offset_bottom = 166.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
-[node name="ComboLabel" type="Label" parent="Control"]
-offset_left = 20.0
-offset_top = 50.0
-offset_right = 220.0
-offset_bottom = 76.0
+[node name="PanelContent" type="VBoxContainer" parent="Control/GamePanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
 
-[node name="ZoneLabel" type="Label" parent="Control"]
-offset_left = 20.0
-offset_top = 82.0
-offset_right = 260.0
-offset_bottom = 108.0
+[node name="GameTitle" type="Label" parent="Control/GamePanel/PanelContent"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 15
+
+[node name="FloorRow" type="HBoxContainer" parent="Control/GamePanel/PanelContent"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="FloorNameLabel" type="Label" parent="Control/GamePanel/PanelContent/FloorRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FloorValue" type="PanelContainer" parent="Control/GamePanel/PanelContent/FloorRow"]
+custom_minimum_size = Vector2(50, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="FloorValueLabel" type="Label" parent="Control/GamePanel/PanelContent/FloorRow/FloorValue"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ComboRow" type="HBoxContainer" parent="Control/GamePanel/PanelContent"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ComboNameLabel" type="Label" parent="Control/GamePanel/PanelContent/ComboRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ComboValue" type="PanelContainer" parent="Control/GamePanel/PanelContent/ComboRow"]
+custom_minimum_size = Vector2(50, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="ComboValueLabel" type="Label" parent="Control/GamePanel/PanelContent/ComboRow/ComboValue"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DifficultyRow" type="HBoxContainer" parent="Control/GamePanel/PanelContent"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DifficultyNameLabel" type="Label" parent="Control/GamePanel/PanelContent/DifficultyRow"]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="ControlsPanel" type="PanelContainer" parent="Control"]
 layout_mode = 1
@@ -73,7 +119,20 @@ offset_top = 18.0
 offset_right = -20.0
 offset_bottom = 166.0
 grow_horizontal = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_controls")
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="ZoneValue" type="PanelContainer" parent="Control/GamePanel/PanelContent/DifficultyRow"]
+custom_minimum_size = Vector2(94, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="ZoneLabel" type="Label" parent="Control/GamePanel/PanelContent/DifficultyRow/ZoneValue"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 13
 
 [node name="PanelContent" type="VBoxContainer" parent="Control/ControlsPanel"]
 layout_mode = 2
@@ -160,6 +219,7 @@ offset_right = 140.0
 offset_bottom = 80.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="PanelContent" type="VBoxContainer" parent="Control/GameOverPanel"]
 layout_mode = 2
@@ -168,6 +228,12 @@ theme_override_constants/separation = 12
 [node name="GameOverLabel" type="Label" parent="Control/GameOverPanel/PanelContent"]
 layout_mode = 2
 horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
 
 [node name="RestartButton" type="Button" parent="Control/GameOverPanel/PanelContent"]
+custom_minimum_size = Vector2(140, 36)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_keycap")
+theme_override_styles/hover = SubResource("StyleBoxFlat_keycap")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_keycap")
+theme_override_styles/focus = SubResource("StyleBoxFlat_keycap")
