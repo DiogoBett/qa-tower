@@ -21,6 +21,31 @@ func _ready() -> void:
 	generate_tower(generate_count)
 
 
+func _process(_delta: float) -> void:
+	if GameState.state == GameState.State.GAME_OVER:
+		return
+
+	var camera: Camera2D = get_viewport().get_camera_2d()
+	if camera == null:
+		return
+
+	var visible_bottom: float = (
+		camera.global_position.y + get_viewport_rect().size.y * GameConstants.VIEWPORT_CENTER_RATIO
+	)
+	prune_platforms_below(visible_bottom)
+
+
+func prune_platforms_below(bottom_y: float) -> int:
+	var removed_count: int = 0
+	for child: Node in get_children():
+		var platform: Node2D = child as Node2D
+		if platform != null and platform.global_position.y >= bottom_y:
+			remove_child(platform)
+			platform.queue_free()
+			removed_count += 1
+	return removed_count
+
+
 func minimum_jump_height() -> float:
 	return (
 		GameConstants.PLAYER_BASE_JUMP_VELOCITY * GameConstants.PLAYER_BASE_JUMP_VELOCITY / (

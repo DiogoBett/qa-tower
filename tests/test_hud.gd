@@ -41,3 +41,23 @@ func test_game_and_controls_panels_share_bottom_corner_dimensions() -> void:
 		game_panel.offset_bottom - game_panel.offset_top,
 		controls_panel.offset_bottom - controls_panel.offset_top
 	)
+
+
+func test_touch_controls_configured_and_hidden_on_game_over() -> void:
+	var touch_controls: Node2D = hud.get_node("TouchControls") as Node2D
+	var left_button: TouchScreenButton = touch_controls.get_node("LeftButton") as TouchScreenButton
+	var right_button: TouchScreenButton = (
+		touch_controls.get_node("RightButton") as TouchScreenButton
+	)
+	var jump_button: TouchScreenButton = touch_controls.get_node("JumpButton") as TouchScreenButton
+
+	assert_eq(left_button.action, StringName("move_left"))
+	assert_eq(right_button.action, StringName("move_right"))
+	assert_eq(jump_button.action, StringName("jump"))
+	assert_eq(left_button.visibility_mode, TouchScreenButton.VISIBILITY_TOUCHSCREEN_ONLY)
+	assert_eq(right_button.visibility_mode, TouchScreenButton.VISIBILITY_TOUCHSCREEN_ONLY)
+	assert_eq(jump_button.visibility_mode, TouchScreenButton.VISIBILITY_TOUCHSCREEN_ONLY)
+	assert_true(touch_controls.visible)
+
+	GameState.game_over()
+	assert_false(touch_controls.visible)

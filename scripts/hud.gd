@@ -23,6 +23,10 @@ var game_over_label: Label = $Control/GameOverPanel/PanelContent/GameOverLabel
 @onready
 var restart_button: Button = $Control/GameOverPanel/PanelContent/RestartButton
 @onready
+var controls_panel: PanelContainer = $Control/ControlsPanel
+@onready
+var touch_controls: Node2D = get_node_or_null("TouchControls") as Node2D
+@onready
 var controls_title_label: Label = $Control/ControlsPanel/PanelContent/ControlsTitle
 @onready
 var left_action_label: Label = $Control/ControlsPanel/PanelContent/LeftRow/LeftActionLabel
@@ -57,6 +61,8 @@ func _refresh() -> void:
 	game_over_label.add_theme_color_override("font_color", GameConstants.GAME_OVER_COLOR)
 	restart_button.text = GameConstants.RESTART_BUTTON_LABEL
 	game_over_panel.visible = GameState.state == GameState.State.GAME_OVER
+	if touch_controls != null:
+		touch_controls.visible = not game_over_panel.visible
 	if game_over_panel.visible:
 		_start_game_over_blink()
 	else:
@@ -71,6 +77,7 @@ func _setup_game() -> void:
 
 
 func _setup_controls() -> void:
+	controls_panel.visible = not _is_touch_device()
 	controls_title_label.text = GameConstants.CONTROLS_TITLE_LABEL
 	left_action_label.text = GameConstants.CONTROL_LEFT_LABEL
 	right_action_label.text = GameConstants.CONTROL_RIGHT_LABEL
@@ -105,6 +112,10 @@ func _stop_game_over_blink() -> void:
 		game_over_blink_tween.kill()
 		game_over_blink_tween = null
 	game_over_label.modulate.a = 1.0
+
+
+func _is_touch_device() -> bool:
+	return DisplayServer.is_touchscreen_available()
 
 
 func _restart() -> void:

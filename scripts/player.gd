@@ -19,6 +19,9 @@ var wall_margin: float = GameConstants.PLAYER_WALL_MARGIN
 var previous_on_floor: bool = false
 var last_floor_index: int = GameConstants.INITIAL_FLOOR_INDEX
 
+@onready
+var visual: Sprite2D = get_node_or_null("Visual") as Sprite2D
+
 
 func _physics_process(delta: float) -> void:
 	if GameState.state == GameState.State.GAME_OVER:
@@ -32,6 +35,7 @@ func _physics_process(delta: float) -> void:
 		GameConstants.INPUT_ACTION_MOVE_RIGHT
 	)
 	apply_horizontal_input(direction, delta)
+	_update_visual_facing()
 	velocity.y += gravity * delta
 	move_and_slide()
 	_bounce_at_screen_edges()
@@ -60,6 +64,15 @@ func start_jump() -> void:
 
 func minimum_jump_height() -> float:
 	return base_jump_velocity * base_jump_velocity / (2.0 * gravity)
+
+
+func _update_visual_facing() -> void:
+	if visual == null:
+		return
+	if velocity.x < -1.0:
+		visual.flip_h = true
+	elif velocity.x > 1.0:
+		visual.flip_h = false
 
 
 func _bounce_at_screen_edges() -> void:

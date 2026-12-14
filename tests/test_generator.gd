@@ -51,3 +51,39 @@ func test_generated_platforms_have_sequential_floor_metadata() -> void:
 		var platform: Node = generator.get_child(floor_index)
 		assert_true(platform.has_meta(GameConstants.FLOOR_INDEX_META_KEY))
 		assert_eq(int(platform.get_meta(GameConstants.FLOOR_INDEX_META_KEY)), floor_index)
+
+
+func test_prune_platforms_below_removes_offscreen_platforms() -> void:
+	var generator: TowerGenerator = TowerGenerator.new()
+	generator.generate_count = 5
+	add_child(generator)
+	autofree(generator)
+
+	var cutoff_y: float = (generator.get_child(1) as Node2D).global_position.y
+	var removed_count: int = generator.prune_platforms_below(cutoff_y)
+
+	assert_eq(removed_count, 2)
+	assert_eq(generator.get_child_count(), 3)
+	for remaining: Node in generator.get_children():
+		assert_lt((remaining as Node2D).global_position.y, cutoff_y)
+	await get_tree().process_frame
+
+
+func test_process_prunes_platforms_below_active_camera() -> void:
+	GameState.restart()
+	var main_scene: PackedScene = load("res://scenes/main.tscn")
+	var main: Node2D = main_scene.instantiate() as Node2D
+	add_child(main)
+	autofree(main)
+
+	var generator: TowerGenerator = main.get_node("TowerGenerator") as TowerGenerator
+	var camera: Camera2D = main.get_node("CameraRig") as Camera2D
+	var initial_count: int = generator.get_child_count()
+
+	camera.global_position.y = 0.0
+	generator._process(1.0 / 60.0)
+
+	assert_lt(generator.get_child_count(), initial_count)
+	for remaining: Node in generator.get_children():
+		assert_ne(int(remaining.get_meta(GameConstants.FLOOR_INDEX_META_KEY)), 0)
+	await get_tree().process_frame

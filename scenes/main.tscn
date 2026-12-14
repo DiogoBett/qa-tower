@@ -1,11 +1,25 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="Script" path="res://scripts/tower_generator.gd" id="2_generator"]
 [ext_resource type="Script" path="res://scripts/camera_rig.gd" id="3_camera"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="4_hud"]
+[ext_resource type="Texture2D" path="res://assets/textures/background_tile.png" id="5_bg"]
 
 [node name="Main" type="Node2D"]
+
+[node name="Background" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="Background"]
+motion_scale = Vector2(1, 0.35)
+motion_mirroring = Vector2(256, 256)
+
+[node name="TileSprite" type="Sprite2D" parent="Background/ParallaxLayer"]
+texture_repeat = 2
+texture = ExtResource("5_bg")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 768)
 
 [node name="TowerGenerator" type="Node2D" parent="."]
 script = ExtResource("2_generator")

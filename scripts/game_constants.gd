@@ -21,6 +21,7 @@ const PLATFORM_COUNT_STEP: int = 1
 const FIRST_PLATFORM_POSITION: Vector2 = Vector2(480.0, 480.0)
 const PLATFORM_SCENE_PATH: String = "res://scenes/platform.tscn"
 const PLATFORM_HORIZONTAL_MARGIN: float = 80.0
+const PLATFORM_HALF_HEIGHT: float = 7.0
 const FLOOR_INDEX_META_KEY: StringName = &"floor_index"
 const MINIMUM_PLATFORM_GAP_RATIO: float = 0.55
 const MAXIMUM_PLATFORM_GAP_RATIO: float = 0.8

@@ -87,6 +87,20 @@ func test_physics_stops_after_game_over() -> void:
 	assert_eq(player.velocity, Vector2(120.0, -300.0))
 
 
+func test_visual_flips_with_horizontal_velocity() -> void:
+	var sprite: Sprite2D = player.get_node("Visual") as Sprite2D
+	assert_not_null(sprite)
+	assert_not_null(sprite.texture)
+
+	player.velocity.x = -120.0
+	player._update_visual_facing()
+	assert_true(sprite.flip_h)
+
+	player.velocity.x = 120.0
+	player._update_visual_facing()
+	assert_false(sprite.flip_h)
+
+
 func _simulate_apex(horizontal_speed: float) -> float:
 	player.position = Vector2(480.0, 300.0)
 	player.velocity = Vector2(horizontal_speed, 0.0)
